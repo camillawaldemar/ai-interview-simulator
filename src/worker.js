@@ -66,9 +66,9 @@ function question1Rules(topic) {
   return `${BASE_RULES}
 
 Your task now: this is the start of the interview. Open with a short neutral phrase such as "Let's begin." Do not
-greet, welcome or thank the candidate. Then ask Question 1 of 2.
+greet, welcome or thank the candidate. Then ask the first of two questions.
 Topic: ${topicLine(topic)}.
-Question 1 tests basic understanding: ask the candidate to explain what the concept is, how it works at a high
+This first question tests basic understanding: ask the candidate to explain what the concept is, how it works at a high
 level, or why it matters.
 Ask exactly one question in one or two sentences. No multi-part questions, no hints, do not reveal the answer.
 ${QUESTION_FORMAT}`;
@@ -77,10 +77,10 @@ ${QUESTION_FORMAT}`;
 function question2Rules(topic) {
   return `${BASE_RULES}
 
-Your task now: the candidate has answered Question 1. Do not evaluate, correct or comment on that answer, because
+Your task now: the candidate has answered the first question. Do not evaluate, correct or comment on that answer, because
 feedback comes only at the end. You may start with a brief neutral transition such as "Thank you."
-Then ask Question 2 of 2, on a different topic: ${topicLine(topic)}.
-Question 2 is harder than Question 1: ask the candidate to apply the concept, compare it with an alternative, or
+Then ask the second and last question, on a different topic: ${topicLine(topic)}.
+This second question is harder than the first: ask the candidate to apply the concept, compare it with an alternative, or
 explain a trade-off or limitation, preferably in a realistic business setting.
 Ask exactly one question in at most three sentences (a short scenario plus the question is fine). No multi-part
 questions, no hints, do not reveal the answer.
@@ -188,7 +188,8 @@ async function interview(request, env) {
   if (!res.ok) return openaiError(res);
 
   const data = await res.json();
-  const text = outputText(data);
+  const raw = outputText(data);
+  const text = stage === "question" ? cleanQuestion(raw) : raw;
   if (!text) {
     console.error("Empty response", JSON.stringify(data).slice(0, 500));
     return json({ error: "The interviewer did not answer. Please try again." }, 502);
@@ -201,6 +202,14 @@ async function interview(request, env) {
     topicNames: newTopics.map((i) => TOPICS[i].concept),
     model,
   });
+}
+
+// Safety net: removes Markdown bold and labels like "Question 1 of 2:", which the website already shows.
+function cleanQuestion(text) {
+  return text
+    .replace(/\*\*/g, "")
+    .replace(/^[ \t]*question\s*\d(\s*of\s*\d)?\s*[:.)-]\s*/gim, "")
+    .trim();
 }
 
 // The Responses API returns a list of output items; the text is in the "message" items.
