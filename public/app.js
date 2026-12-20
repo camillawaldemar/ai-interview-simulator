@@ -151,14 +151,16 @@ els.download.addEventListener("click", () => {
 });
 
 // ---------------------------------------------------------------------------
-// Minimal Markdown for the feedback: ### headings, "- " bullets and **bold**. Everything else is plain text.
+// Minimal Markdown for the feedback: ### headings, "- " bullets, **bold** and *italics*. Everything else is plain text.
 
 function escapeHtml(s) {
   return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
 function inline(s) {
-  return escapeHtml(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+  return escapeHtml(s)
+    .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+    .replace(/(^|[^*\w])[*_](\S(?:[^*_\n]*?\S)?)[*_](?![*\w])/g, "$1<em>$2</em>");
 }
 
 function renderMarkdown(md) {
