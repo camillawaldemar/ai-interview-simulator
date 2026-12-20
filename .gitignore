@@ -1,0 +1,8 @@
+# Local secrets (never commit API keys)
+.dev.vars
+.env*
+
+# Tools and system files
+node_modules/
+.wrangler/
+.DS_Store

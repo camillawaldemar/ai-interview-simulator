@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Job Interview Simulator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>AI Job Interview Simulator</h1>
+    <p>Interview for an entry-level business position involving AI. You get two questions, then feedback on your answers.</p>
+  </header>
+
+  <main id="chat" aria-live="polite"></main>
+
+  <footer>
+    <div id="status" hidden><span class="dot"></span> The interviewer is thinking...</div>
+
+    <div id="start-area">
+      <button id="start" type="button">Start interview</button>
+    </div>
+
+    <form id="answer-form" hidden>
+      <textarea id="answer" rows="4" maxlength="3000" placeholder="Type your answer here..."></textarea>
+      <div class="form-row">
+        <span class="hint">Press Cmd+Enter to send</span>
+        <button type="submit">Send answer</button>
+      </div>
+    </form>
+
+    <div id="end-area" hidden>
+      <button id="copy" type="button">Copy transcript</button>
+      <button id="download" type="button" class="secondary">Download transcript</button>
+      <button id="restart" type="button" class="secondary">New interview</button>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+// Cloudflare Workers configuration.
+// Cloudflare deploys this project automatically every time a change is pushed to GitHub.
+{
+  "name": "ai-interview-simulator",
+  "compatibility_date": "2026-12-01",
+  // The interviewer API (only /api/* requests run this code; everything else is a static file).
+  "main": "src/worker.js",
+  "assets": {
+    // Everything in public/ is served as the website.
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "vars": {
+    "MODEL": "gpt-6.3-astra",
+    // How long the model thinks before answering: low, medium, high, xhigh or max.
+    "QUESTION_EFFORT": "low",
+    "FEEDBACK_EFFORT": "medium"
+  }
+  // The OpenAI key is NOT here: it is added as the secret OPENAI_API_KEY in the Cloudflare dashboard.
+}
