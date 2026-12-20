@@ -3,6 +3,8 @@
 {
   "name": "ai-interview-simulator",
   "compatibility_date": "2026-12-01",
+  // Keep the public link (ai-interview-simulator.camillawaldemar.workers.dev) switched on.
+  "workers_dev": true,
   // The interviewer API (only /api/* requests run this code; everything else is a static file).
   "main": "src/worker.js",
   "assets": {
