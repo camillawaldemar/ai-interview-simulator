@@ -1,5 +1,7 @@
 # AI Job Interview Simulator (website version)
 
+**Live site:** https://ai-interview-simulator.camillawaldemar.workers.dev
+
 A simple website that interviews you for an entry-level business position involving AI.
 It asks two questions, waits for your answer to each, and then gives feedback on strengths,
 knowledge gaps, incorrect answers and what to review.
